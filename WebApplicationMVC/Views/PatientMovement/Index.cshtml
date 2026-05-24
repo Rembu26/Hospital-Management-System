@@ -1,0 +1,53 @@
+﻿@* @model IEnumerable<WebApplicationMVC.Models.PatientMovement>
+
+@{
+    ViewData["Title"] = "Patient Movements";
+}
+
+<h1>Patient Movements</h1>
+
+<p>
+    <a class="btn btn-success" asp-action="Admit">Admit Patient</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Ward</th>
+            <th>Movement Type</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Patient.FullName</td>
+            <td>@item.Ward.Name</td>
+            <td>@item.MovementType</td>
+            <td>@item.Date.ToShortDateString()</td>
+            <td>
+                @if(item.IsDischarged)
+                {
+                    <span class="badge bg-danger">Discharged</span>
+                }
+                else
+                {
+                    <span class="badge bg-success">Active</span>
+                }
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                @if(!item.IsDischarged)
+                {
+                    <a asp-action="Discharge" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Discharge</a>
+                }
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Edit</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+ *@

@@ -1,0 +1,77 @@
+﻿@model WebApplicationMVC.Models.Bed
+@{
+    ViewData["Title"] = "Add New Bed";
+}
+
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+
+            <div class="card shadow-lg border-0 rounded-3">
+
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Add New Bed</h4>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            <strong>Success!</strong> @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Name" class="form-control" placeholder="e.g., Bed-001" />
+                            <label asp-for="Name">
+                                <i class="bi bi-hospital me-1"></i> Bed Name/Number
+                            </label>
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                            <div class="form-text">Enter a unique identifier for this bed (e.g., Bed-001, Room-A-1).</div>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <select asp-for="WardId" class="form-select" asp-items="ViewBag.Wards">
+                                <option value="" selected disabled>-- Select a Ward --</option>
+                            </select>
+                            <label asp-for="WardId">
+                                <i class="bi bi-building me-1"></i> Ward Assignment
+                            </label>
+                            <span asp-validation-for="WardId" class="text-danger small"></span>
+                            <div class="form-text">Choose which ward this bed belongs to.</div>
+                        </div>
+
+                        <div class="form-check form-switch mb-4 fs-5">
+                            <input asp-for="IsOccupied" class="form-check-input" type="checkbox" role="switch" />
+                            <label asp-for="IsOccupied" class="form-check-label">
+                                Is this bed currently occupied?
+                            </label>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-lg px-4">
+                                <i class="bi bi-x-circle me-1"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg px-4">
+                                <i class="bi bi-check-circle me-1"></i> Create Bed
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
